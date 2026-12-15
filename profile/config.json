@@ -21,11 +21,11 @@
   ],
   "projects": [
     {
-      "name": "gesture-meme-app",
-      "link": "https://github.com/egynyolchet/gesture-meme-app",
-      "description": "Webcam hand-gesture detection that shows the matching meme on screen.",
-      "language": "C#",
-      "tags": ["wpf", "opencv", "webcam"]
+      "name": "Habit-Tracker",
+      "link": "https://github.com/egynyolchet/Habit-Tracker",
+      "description": "Browser habit tracker in plain JavaScript, with a Windows desktop app.",
+      "language": "JavaScript",
+      "tags": ["html", "css", "javascript"]
     },
     {
       "name": "oe-alga-feladatok",
@@ -36,7 +36,8 @@
     }
   ],
   "links": {
-    "instagram": "",
+    "instagram": "https://instagram.com/egynyolchet_",
+    "facebook": "https://www.facebook.com/profile.php?id=100011804527539",
     "github": "https://github.com/egynyolchet",
     "linkedin": "",
     "email": ""

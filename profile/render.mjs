@@ -15,10 +15,10 @@ const exists = (u) => access(u).then(() => true, () => false);
 
 // ---------- theme ----------
 const THEMES = {
-  light: { card: "#FBF3EC", border: "#EAD3CC", text: "#1E0B0C", sub: "#7A5E5A",
-    sq: ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"] },
-  dark: { card: "#140A0B", border: "#2E1A1C", text: "#FBF3EC", sub: "#A98F8B",
-    sq: ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"] },
+  light: { card: "#F6F1FB", border: "#DCCFEA", text: "#170B24", sub: "#6A5A7E",
+    sq: ["#E9E1F2", "#D5C2F2", "#A97FE8", "#7C3AED", "#4C1D95"] },
+  dark: { card: "#0F0A17", border: "#281A3A", text: "#F4EEFB", sub: "#9C8FB0",
+    sq: ["#1C1229", "#3D1D78", "#5B2BB8", "#7C3AED", "#B692FF"] },
 };
 const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 const mix = (a, b, t) => "#" + hex(a).map((v, i) => Math.round(v + (hex(b)[i] - v) * t).toString(16).padStart(2, "0")).join("");
@@ -49,6 +49,10 @@ text{font-family:JBM,ui-monospace,monospace}
 .pop{animation-name:pop}.fade{animation-name:fade}.drop{animation-name:drop}.flip{animation-name:flip}.ovl{animation-name:ovl}
 .draw{animation:draw ${PERIOD}s ease-out infinite both}
 .sweep{opacity:0;animation:sweep ${PERIOD}s ease-in-out infinite both}
+.type{animation:type ${PERIOD}s steps(32) infinite both}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-in-out infinite}
+@keyframes type{0%{clip-path:inset(-4px 100% -4px 0)}5%,86%{clip-path:inset(-4px -4px -4px 0)}91%,100%{clip-path:inset(-4px 100% -4px 0)}}
+@keyframes pulse{50%{transform:scale(1.06)}}
 @keyframes pop{0%{opacity:0;transform:scale(.2)}3%{opacity:1;transform:none}86%{opacity:1;transform:none}91%,100%{opacity:0;transform:scale(.2)}}
 @keyframes fade{0%{opacity:0;transform:translateX(-10px)}4%{opacity:1;transform:none}86%{opacity:1;transform:none}91%,100%{opacity:0}}
 @keyframes drop{0%{opacity:0;transform:translateY(-40px)}4%{opacity:1;transform:none}86%{opacity:1;transform:none}91%,100%{opacity:0;transform:translateY(-40px)}}
@@ -95,7 +99,7 @@ function icon(slug, name, x, y, size, color) {
   const words = name.split(/\s+/), label = words.length > 1 ? words.map((w) => w[0]).join("").slice(0, 2) : name.slice(0, 3);
   return g("M12 2 21 7v10l-9 5-9-5V7z") + text(x + size / 2, y + size * 0.62, label, f2(size * (label.length > 2 ? 0.27 : 0.34)), { bold: true, fill: color, anchor: "middle" });
 }
-const ICON_FOR_LINK = { instagram: "instagram", github: "github", linkedin: "linkedin", email: "email" };
+const ICON_FOR_LINK = { instagram: "instagram", facebook: "facebook", github: "github", linkedin: "linkedin", email: "email" };
 
 // ---------- 5x7 pixel font ----------
 const FONT = {
@@ -217,7 +221,7 @@ async function about(t) {
     const y = y0 + i * step, h = createHash("sha1").update(message).digest("hex").slice(0, 7), d = 0.3 + i * 0.35;
     const dot = i === 0 ? `<rect x="52" y="${y - 10}" width="20" height="20" rx="5" fill="${t.card}" stroke="${t.sq[3]}" stroke-width="4"/>` : sq(52, y - 10, 20, t.sq[3]);
     const head = i === 0 ? `<tspan fill="${t.sq[3]}" font-weight="700">(HEAD -&gt; main) </tspan>` : "";
-    b.push(`<g${anim("fade", d)}>${dot}<text x="96" y="${y + 7}" font-size="20" fill="${t.text}"><tspan fill="${t.sub}">${h}  </tspan>${head}<tspan font-weight="700">${esc(message)}</tspan></text>${text(W - 44, y + 7, date, 18, { fill: t.sub, anchor: "end" })}</g>`);
+    b.push(`<g${anim("fade", d)}>${dot}<text x="96" y="${y + 7}" font-size="20" fill="${t.text}" class="type" style="animation-delay:${f2(d + 0.15)}s"><tspan fill="${t.sub}">${h}  </tspan>${head}<tspan font-weight="700">${esc(message)}</tspan></text>${text(W - 44, y + 7, date, 18, { fill: t.sub, anchor: "end" })}</g>`);
   });
   return card(t, W, y0 + len + 56, b.join(""), { title: "about", cmd: "git log --graph --oneline" });
 }
@@ -310,9 +314,9 @@ async function project(t, p, i) {
 }
 
 async function linkButton(t, key, i) {
-  const W = 300, H = 90, label = { instagram: "Instagram", github: "GitHub", linkedin: "LinkedIn", email: "Email" }[key];
+  const W = 300, H = 90, label = { instagram: "Instagram", facebook: "Facebook", github: "GitHub", linkedin: "LinkedIn", email: "Email" }[key];
   const ic = key === "linkedin" && !icons.siLinkedin ? icon(null, "in", 40, 27, 36, t.text) : icon(ICON_FOR_LINK[key], label, 40, 27, 36, t.text);
-  return card(t, W, H, `<g${anim("pop", 0.2 + i * 0.15)}>${ic}${text(96, 54, label, 22, { bold: true, fill: t.text })}</g>`);
+  return card(t, W, H, `<g${anim("pop", 0.2 + i * 0.15)}><g class="pulse" style="animation-delay:${f2(i * 0.4)}s">${ic}${text(96, 54, label, 22, { bold: true, fill: t.text })}</g></g>`);
 }
 
 async function footer(t) {
