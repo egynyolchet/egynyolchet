@@ -52,7 +52,7 @@ text{font-family:JBM,ui-monospace,monospace}
 .type{animation:type ${PERIOD}s steps(32) infinite both}
 .pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-in-out infinite}
 @keyframes type{0%{clip-path:inset(-4px 100% -4px 0)}5%,86%{clip-path:inset(-4px -4px -4px 0)}91%,100%{clip-path:inset(-4px 100% -4px 0)}}
-@keyframes pulse{50%{transform:scale(1.12)}}
+@keyframes pulse{50%{transform:scale(1.06)}}
 @keyframes pop{0%{opacity:0;transform:scale(.2)}3%{opacity:1;transform:none}86%{opacity:1;transform:none}91%,100%{opacity:0;transform:scale(.2)}}
 @keyframes fade{0%{opacity:0;transform:translateX(-10px)}4%{opacity:1;transform:none}86%{opacity:1;transform:none}91%,100%{opacity:0}}
 @keyframes drop{0%{opacity:0;transform:translateY(-40px)}4%{opacity:1;transform:none}86%{opacity:1;transform:none}91%,100%{opacity:0;transform:translateY(-40px)}}
@@ -316,7 +316,7 @@ async function project(t, p, i) {
 async function linkButton(t, key, i) {
   const W = 300, H = 90, label = { instagram: "Instagram", facebook: "Facebook", github: "GitHub", linkedin: "LinkedIn", email: "Email" }[key];
   const ic = key === "linkedin" && !icons.siLinkedin ? icon(null, "in", 40, 27, 36, t.text) : icon(ICON_FOR_LINK[key], label, 40, 27, 36, t.text);
-  return card(t, W, H, `<g${anim("pop", 0.2 + i * 0.15)}><g class="pulse" style="animation-delay:${f2(i * 0.4)}s">${ic}</g>${text(96, 54, label, 22, { bold: true, fill: t.text })}</g>`);
+  return card(t, W, H, `<g${anim("pop", 0.2 + i * 0.15)}><g class="pulse" style="animation-delay:${f2(i * 0.4)}s">${ic}${text(96, 54, label, 22, { bold: true, fill: t.text })}</g></g>`);
 }
 
 async function footer(t) {
