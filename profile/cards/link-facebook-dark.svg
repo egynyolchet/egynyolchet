@@ -4,6 +4,10 @@ text{font-family:JBM,ui-monospace,monospace}
 .pop{animation-name:pop}.fade{animation-name:fade}.drop{animation-name:drop}.flip{animation-name:flip}.ovl{animation-name:ovl}
 .draw{animation:draw 12s ease-out infinite both}
 .sweep{opacity:0;animation:sweep 12s ease-in-out infinite both}
+.type{animation:type 12s steps(32) infinite both}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-in-out infinite}
+@keyframes type{0%{clip-path:inset(-4px 100% -4px 0)}5%,86%{clip-path:inset(-4px -4px -4px 0)}91%,100%{clip-path:inset(-4px 100% -4px 0)}}
+@keyframes pulse{50%{transform:scale(1.12)}}
 @keyframes pop{0%{opacity:0;transform:scale(.2)}3%{opacity:1;transform:none}86%{opacity:1;transform:none}91%,100%{opacity:0;transform:scale(.2)}}
 @keyframes fade{0%{opacity:0;transform:translateX(-10px)}4%{opacity:1;transform:none}86%{opacity:1;transform:none}91%,100%{opacity:0}}
 @keyframes drop{0%{opacity:0;transform:translateY(-40px)}4%{opacity:1;transform:none}86%{opacity:1;transform:none}91%,100%{opacity:0;transform:translateY(-40px)}}
@@ -11,4 +15,4 @@ text{font-family:JBM,ui-monospace,monospace}
 @keyframes ovl{0%{opacity:0}3%{opacity:1}86%{opacity:1}91%,100%{opacity:0}}
 @keyframes draw{0%{stroke-dashoffset:var(--len)}22%{stroke-dashoffset:0;opacity:1}86%{opacity:1}91%,100%{opacity:0;stroke-dashoffset:0}}
 @keyframes sweep{0%,24%{opacity:0;transform:translateX(-200px)}26%{opacity:1}40%{opacity:1;transform:translateX(900px)}41%,100%{opacity:0}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style><rect x="1" y="1" width="298" height="88" rx="18" fill="#0F0A17" stroke="#281A3A" stroke-width="2"/><g class="pop" style="animation-delay:0.35s"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z" fill="#F4EEFB" transform="translate(40 27) scale(1.5)"/><text x="96" y="54" font-size="22" font-weight="700" fill="#F4EEFB">Facebook</text></g></svg>
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style><rect x="1" y="1" width="298" height="88" rx="18" fill="#0F0A17" stroke="#281A3A" stroke-width="2"/><g class="pop" style="animation-delay:0.35s"><g class="pulse" style="animation-delay:0.4s"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z" fill="#F4EEFB" transform="translate(40 27) scale(1.5)"/></g><text x="96" y="54" font-size="22" font-weight="700" fill="#F4EEFB">Facebook</text></g></svg>

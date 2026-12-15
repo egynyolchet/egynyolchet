@@ -49,6 +49,10 @@ text{font-family:JBM,ui-monospace,monospace}
 .pop{animation-name:pop}.fade{animation-name:fade}.drop{animation-name:drop}.flip{animation-name:flip}.ovl{animation-name:ovl}
 .draw{animation:draw ${PERIOD}s ease-out infinite both}
 .sweep{opacity:0;animation:sweep ${PERIOD}s ease-in-out infinite both}
+.type{animation:type ${PERIOD}s steps(32) infinite both}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-in-out infinite}
+@keyframes type{0%{clip-path:inset(-4px 100% -4px 0)}5%,86%{clip-path:inset(-4px -4px -4px 0)}91%,100%{clip-path:inset(-4px 100% -4px 0)}}
+@keyframes pulse{50%{transform:scale(1.12)}}
 @keyframes pop{0%{opacity:0;transform:scale(.2)}3%{opacity:1;transform:none}86%{opacity:1;transform:none}91%,100%{opacity:0;transform:scale(.2)}}
 @keyframes fade{0%{opacity:0;transform:translateX(-10px)}4%{opacity:1;transform:none}86%{opacity:1;transform:none}91%,100%{opacity:0}}
 @keyframes drop{0%{opacity:0;transform:translateY(-40px)}4%{opacity:1;transform:none}86%{opacity:1;transform:none}91%,100%{opacity:0;transform:translateY(-40px)}}
@@ -217,7 +221,7 @@ async function about(t) {
     const y = y0 + i * step, h = createHash("sha1").update(message).digest("hex").slice(0, 7), d = 0.3 + i * 0.35;
     const dot = i === 0 ? `<rect x="52" y="${y - 10}" width="20" height="20" rx="5" fill="${t.card}" stroke="${t.sq[3]}" stroke-width="4"/>` : sq(52, y - 10, 20, t.sq[3]);
     const head = i === 0 ? `<tspan fill="${t.sq[3]}" font-weight="700">(HEAD -&gt; main) </tspan>` : "";
-    b.push(`<g${anim("fade", d)}>${dot}<text x="96" y="${y + 7}" font-size="20" fill="${t.text}"><tspan fill="${t.sub}">${h}  </tspan>${head}<tspan font-weight="700">${esc(message)}</tspan></text>${text(W - 44, y + 7, date, 18, { fill: t.sub, anchor: "end" })}</g>`);
+    b.push(`<g${anim("fade", d)}>${dot}<text x="96" y="${y + 7}" font-size="20" fill="${t.text}" class="type" style="animation-delay:${f2(d + 0.15)}s"><tspan fill="${t.sub}">${h}  </tspan>${head}<tspan font-weight="700">${esc(message)}</tspan></text>${text(W - 44, y + 7, date, 18, { fill: t.sub, anchor: "end" })}</g>`);
   });
   return card(t, W, y0 + len + 56, b.join(""), { title: "about", cmd: "git log --graph --oneline" });
 }
@@ -312,7 +316,7 @@ async function project(t, p, i) {
 async function linkButton(t, key, i) {
   const W = 300, H = 90, label = { instagram: "Instagram", facebook: "Facebook", github: "GitHub", linkedin: "LinkedIn", email: "Email" }[key];
   const ic = key === "linkedin" && !icons.siLinkedin ? icon(null, "in", 40, 27, 36, t.text) : icon(ICON_FOR_LINK[key], label, 40, 27, 36, t.text);
-  return card(t, W, H, `<g${anim("pop", 0.2 + i * 0.15)}>${ic}${text(96, 54, label, 22, { bold: true, fill: t.text })}</g>`);
+  return card(t, W, H, `<g${anim("pop", 0.2 + i * 0.15)}><g class="pulse" style="animation-delay:${f2(i * 0.4)}s">${ic}</g>${text(96, 54, label, 22, { bold: true, fill: t.text })}</g>`);
 }
 
 async function footer(t) {
