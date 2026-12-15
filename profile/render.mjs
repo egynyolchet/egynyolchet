@@ -15,10 +15,10 @@ const exists = (u) => access(u).then(() => true, () => false);
 
 // ---------- theme ----------
 const THEMES = {
-  light: { card: "#FBF3EC", border: "#EAD3CC", text: "#1E0B0C", sub: "#7A5E5A",
-    sq: ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"] },
-  dark: { card: "#140A0B", border: "#2E1A1C", text: "#FBF3EC", sub: "#A98F8B",
-    sq: ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"] },
+  light: { card: "#F6F1FB", border: "#DCCFEA", text: "#170B24", sub: "#6A5A7E",
+    sq: ["#E9E1F2", "#D5C2F2", "#A97FE8", "#7C3AED", "#4C1D95"] },
+  dark: { card: "#0F0A17", border: "#281A3A", text: "#F4EEFB", sub: "#9C8FB0",
+    sq: ["#1C1229", "#3D1D78", "#5B2BB8", "#7C3AED", "#B692FF"] },
 };
 const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 const mix = (a, b, t) => "#" + hex(a).map((v, i) => Math.round(v + (hex(b)[i] - v) * t).toString(16).padStart(2, "0")).join("");
@@ -95,7 +95,7 @@ function icon(slug, name, x, y, size, color) {
   const words = name.split(/\s+/), label = words.length > 1 ? words.map((w) => w[0]).join("").slice(0, 2) : name.slice(0, 3);
   return g("M12 2 21 7v10l-9 5-9-5V7z") + text(x + size / 2, y + size * 0.62, label, f2(size * (label.length > 2 ? 0.27 : 0.34)), { bold: true, fill: color, anchor: "middle" });
 }
-const ICON_FOR_LINK = { instagram: "instagram", github: "github", linkedin: "linkedin", email: "email" };
+const ICON_FOR_LINK = { instagram: "instagram", facebook: "facebook", github: "github", linkedin: "linkedin", email: "email" };
 
 // ---------- 5x7 pixel font ----------
 const FONT = {
@@ -310,7 +310,7 @@ async function project(t, p, i) {
 }
 
 async function linkButton(t, key, i) {
-  const W = 300, H = 90, label = { instagram: "Instagram", github: "GitHub", linkedin: "LinkedIn", email: "Email" }[key];
+  const W = 300, H = 90, label = { instagram: "Instagram", facebook: "Facebook", github: "GitHub", linkedin: "LinkedIn", email: "Email" }[key];
   const ic = key === "linkedin" && !icons.siLinkedin ? icon(null, "in", 40, 27, 36, t.text) : icon(ICON_FOR_LINK[key], label, 40, 27, 36, t.text);
   return card(t, W, H, `<g${anim("pop", 0.2 + i * 0.15)}>${ic}${text(96, 54, label, 22, { bold: true, fill: t.text })}</g>`);
 }
