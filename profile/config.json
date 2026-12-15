@@ -1,0 +1,44 @@
+{
+  "username": "egynyolchet",
+  "name": "EGYNYOLCHET",
+  "role": "Computer science student who builds desktop apps in C#",
+  "location": "Hungary",
+  "about": [
+    { "message": "building a webcam hand-gesture app that pops up memes (C# / WPF)", "date": "today" },
+    { "message": "learning advanced software development in .NET", "date": "this week" },
+    { "message": "solved the Algorithms & Data Structures exercises in C#", "date": "last month" },
+    { "message": "init: computer science student, Hungary", "date": "2024" }
+  ],
+  "stack": [
+    { "name": "C#", "icon": null },
+    { "name": ".NET", "icon": "dotnet" },
+    { "name": "WPF", "icon": null },
+    { "name": "OpenCV", "icon": "opencv" },
+    { "name": "Python", "icon": "python" },
+    { "name": "Git", "icon": "git" },
+    { "name": "Linux", "icon": "linux" },
+    { "name": "Visual Studio", "icon": null }
+  ],
+  "projects": [
+    {
+      "name": "gesture-meme-app",
+      "link": "https://github.com/egynyolchet/gesture-meme-app",
+      "description": "Webcam hand-gesture detection that shows the matching meme on screen.",
+      "language": "C#",
+      "tags": ["wpf", "opencv", "webcam"]
+    },
+    {
+      "name": "oe-alga-feladatok",
+      "link": "https://github.com/egynyolchet/oe-alga-feladatok",
+      "description": "My C# solutions to the weekly Algorithms & Data Structures exercises.",
+      "language": "C#",
+      "tags": ["algorithms", "data-structures"]
+    }
+  ],
+  "links": {
+    "instagram": "",
+    "github": "https://github.com/egynyolchet",
+    "linkedin": "",
+    "email": ""
+  }
+}
