@@ -4,8 +4,9 @@
   "role": "Be the change that you wish to see in the world.",
   "location": "Hungary",
   "about": [
-    { "message": "building a webcam hand-gesture app that pops up memes (C# / WPF)", "date": "today" },
-    { "message": "learning advanced software development in .NET", "date": "this week" },
+    { "message": "building a habit tracker for the browser and Windows (JS / C#)", "date": "today" },
+    { "message": "made a New Year's Eve drinking game you play from your phones", "date": "this month" },
+    { "message": "learning advanced software development in .NET", "date": "this month" },
     { "message": "solved the Algorithms & Data Structures exercises in C#", "date": "last month" },
     { "message": "init: computer science student, Hungary", "date": "2024" }
   ],
