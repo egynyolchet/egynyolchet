@@ -1,11 +1,12 @@
 {
   "username": "egynyolchet",
   "name": "EGYNYOLCHET",
-  "role": "Computer science student who builds desktop apps in C#",
+  "role": "Be the change that you wish to see in the world.",
   "location": "Hungary",
   "about": [
-    { "message": "building a webcam hand-gesture app that pops up memes (C# / WPF)", "date": "today" },
-    { "message": "learning advanced software development in .NET", "date": "this week" },
+    { "message": "building a habit tracker for the browser and Windows (JS / C#)", "date": "today" },
+    { "message": "made a New Year's Eve drinking game you play from your phones", "date": "this month" },
+    { "message": "learning advanced software development in .NET", "date": "this month" },
     { "message": "solved the Algorithms & Data Structures exercises in C#", "date": "last month" },
     { "message": "init: computer science student, Hungary", "date": "2024" }
   ],
@@ -28,11 +29,11 @@
       "tags": ["html", "css", "javascript"]
     },
     {
-      "name": "oe-alga-feladatok",
-      "link": "https://github.com/egynyolchet/oe-alga-feladatok",
-      "description": "My C# solutions to the weekly Algorithms & Data Structures exercises.",
-      "language": "C#",
-      "tags": ["algorithms", "data-structures"]
+      "name": "Drinking-Game-Proto",
+      "link": "https://github.com/egynyolchet/Drinking-Game-Proto",
+      "description": "Hungarian New Year's Eve drinking game; join a room from your phone.",
+      "language": "HTML",
+      "tags": ["javascript", "peerjs", "multiplayer"]
     }
   ],
   "links": {
