@@ -28,11 +28,11 @@
       "tags": ["html", "css", "javascript"]
     },
     {
-      "name": "oe-alga-feladatok",
-      "link": "https://github.com/egynyolchet/oe-alga-feladatok",
-      "description": "My C# solutions to the weekly Algorithms & Data Structures exercises.",
-      "language": "C#",
-      "tags": ["algorithms", "data-structures"]
+      "name": "Drinking-Game-Proto",
+      "link": "https://github.com/egynyolchet/Drinking-Game-Proto",
+      "description": "Hungarian New Year's Eve drinking game; join a room from your phone.",
+      "language": "HTML",
+      "tags": ["javascript", "peerjs", "multiplayer"]
     }
   ],
   "links": {
