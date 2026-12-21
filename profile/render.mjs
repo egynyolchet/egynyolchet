@@ -334,6 +334,7 @@ const levels = await photoLevels();
 const links = Object.entries(cfg.links).filter(([, v]) => v);
 const href = (k, v) => (k === "email" && !v.startsWith("mailto:") ? `mailto:${v}` : v);
 await mkdir(CARDS, { recursive: true });
+const ver = {}; // content hash in each image URL, so GitHub's image cache refetches changed cards
 for (const [mode, t] of Object.entries(THEMES)) {
   const out = {
     header: await header(t, mode, levels), about: await about(t), stack: await stack(t),
@@ -342,12 +343,15 @@ for (const [mode, t] of Object.entries(THEMES)) {
   };
   for (const [i, p] of cfg.projects.entries()) out[`project-${i + 1}`] = await project(t, p, i);
   for (const [i, [k]] of links.entries()) out[`link-${k}`] = await linkButton(t, k, i);
-  for (const [name, svg] of Object.entries(out)) await writeFile(new URL(`${name}-${mode}.svg`, CARDS), svg);
+  for (const [name, svg] of Object.entries(out)) {
+    await writeFile(new URL(`${name}-${mode}.svg`, CARDS), svg);
+    ver[`${name}-${mode}`] = createHash("sha1").update(svg).digest("hex").slice(0, 8);
+  }
 }
 
 const pic = (name, alt, width, mode) => mode
-  ? `<img src="profile/cards/${name}-${mode}.svg" alt="${esc(alt)}" width="${width}">`
-  : `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${name}-dark.svg"><img src="profile/cards/${name}-light.svg" alt="${esc(alt)}" width="${width}"></picture>`;
+  ? `<img src="profile/cards/${name}-${mode}.svg?v=${ver[`${name}-${mode}`]}" alt="${esc(alt)}" width="${width}">`
+  : `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${name}-dark.svg?v=${ver[`${name}-dark`]}"><img src="profile/cards/${name}-light.svg?v=${ver[`${name}-light`]}" alt="${esc(alt)}" width="${width}"></picture>`;
 const readme = (mode) => [
   `<div align="center">`, "",
   pic("header", `${cfg.name}: ${cfg.role}, ${cfg.location}`, "100%", mode), "",
