@@ -6,9 +6,9 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg?v=341eb4df"><img src="profile/cards/stack-light.svg?v=91ecf1d5" alt="Stack: C#, .NET, WPF, OpenCV, Python, Git, Linux, Visual Studio" width="100%"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg?v=23fca35d"><img src="profile/cards/stats-light.svg?v=e148b67a" alt="GitHub stats" width="49%"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg?v=9c406952"><img src="profile/cards/languages-light.svg?v=b741b3e0" alt="Languages used" width="49%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg?v=7a0ce9b2"><img src="profile/cards/stats-light.svg?v=76b732ae" alt="GitHub stats" width="49%"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg?v=9c406952"><img src="profile/cards/languages-light.svg?v=b741b3e0" alt="Languages used" width="49%"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg?v=7ac37529"><img src="profile/cards/streak-light.svg?v=a34df3af" alt="Contribution streak" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg?v=1beb4754"><img src="profile/cards/streak-light.svg?v=d9afec91" alt="Contribution streak" width="100%"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg?v=f420d216"><img src="profile/cards/projects-light.svg?v=abb18090" alt="Projects" width="100%"></picture>
 
